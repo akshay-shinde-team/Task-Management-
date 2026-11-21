@@ -16,7 +16,7 @@ export const projects = [
     },
 ];
 
-export const task = [
+export const tasks = [
     {
         id:1,
         title:"Design homepage",
