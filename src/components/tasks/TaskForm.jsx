@@ -33,7 +33,7 @@ function TaskForm({projects, initialTasks, onSave, onCancel}){
         }
 
         const task = {
-            id: initialTasks?.id ?? crypto.randomUUID();
+            id: initialTasks?.id ?? crypto.randomUUID(),
             ...form,
 
             title: form.title.trim(),
@@ -98,9 +98,9 @@ function TaskForm({projects, initialTasks, onSave, onCancel}){
         onChange={handleChange}
         >
 
-            <option value={low}>Low</option>
-            <option value={medium}>Medium</option>
-            <option value={high}>High</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
         </select>
           <label>Status</label>
 
@@ -128,7 +128,7 @@ function TaskForm({projects, initialTasks, onSave, onCancel}){
       <div className="form-actions">
 
         <button type="submit">
-          {initialTask ? "Update Task" : "Create Task"}
+          {initialTasks ? "Update Task" : "Create Task"}
         </button>
 
         <button

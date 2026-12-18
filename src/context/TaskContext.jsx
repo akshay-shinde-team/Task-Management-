@@ -2,6 +2,7 @@ import { createContext, useReducer, useContext } from "react";
 
 import { tasks as initialTasks,
     projects as initialProjects,
+    projects,
     
 } from "../data/mockData";
 
@@ -44,6 +45,37 @@ function taskReducer(state, action){
                 )
             };
 
+        case "ADD_PROJECT":
+            return{
+                ...state,
+                projects:[
+                    ...state.projects,
+                    action.payload
+                ]
+            };
+
+
+        case "UPDATE_PROJECT":
+            return{
+                ...state,
+                projects: state.projects.map(project => 
+                    project.id === action.payload.id ? action.payload : project 
+                )
+            };
+
+        case "DELETE_PROJECT":
+            return{
+                ...state,
+                projects: state.projects.filter(
+                    project => project.id !== action.payload
+                ),
+
+                //Remove tasks belonging to the deleted project
+
+                tasks:state.tasks.filter(
+                    task => task.projectId !== action.payload
+                )
+            };
             default:
                 return state;
     }
